@@ -1,10 +1,15 @@
 // Ligação ao Postgres. Em produção: DATABASE_URL (Neon).
-// No computador local, sem DATABASE_URL: PGlite, um Postgres embutido, guardado em .dados/.
+// No computador local, sem DATABASE_URL: PGlite, um Postgres embutido, guardado em ~/.pen-pcdt/banco.
+// Fica fora do projecto porque o OneDrive marca as pastas como só de leitura e o banco deixa de abrir.
 import { readFile, mkdir } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 
 const esquema = await readFile(new URL('./esquema.sql', import.meta.url), 'utf8');
 
-export async function abrirBanco({ url = process.env.DATABASE_URL, pasta = '.dados/banco' } = {}) {
+const PASTA_LOCAL = join(homedir(), '.pen-pcdt', 'banco');
+
+export async function abrirBanco({ url = process.env.DATABASE_URL, pasta = PASTA_LOCAL } = {}) {
   let banco;
   if (url) {
     const { default: pg } = await import('pg');

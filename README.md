@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Abre em http://localhost:4330. Sem `DATABASE_URL`, os dados ficam num banco de ensaio em `.dados/`.
+Abre em http://localhost:4330. Sem `DATABASE_URL`, os dados ficam num banco de ensaio em `~/.pen-pcdt/banco`, fora do projecto porque o OneDrive impede o banco de abrir.
 
 Para dar acesso ao painel da coordenação a uma conta já registada, pare a aplicação (no banco de ensaio) e corra:
 
