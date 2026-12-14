@@ -1,0 +1,33 @@
+---
+import { CATEGORIAS, CONDICOES, NIVEIS, PROVINCIAS } from '../dados/percurso';
+---
+<div class="campo"><label for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="name" required minlength="3" maxlength="120" /></div>
+<h2>Trabalho</h2>
+<div class="campo"><label for="categoria">Categoria profissional</label>
+  <select id="categoria" name="categoria" required><option value="">Escolher</option>{CATEGORIAS.map((c) => <option>{c}</option>)}</select></div>
+<div class="campo"><label for="especialidade">Especialidade ou área (opcional)</label><input id="especialidade" name="especialidade" maxlength="80" /></div>
+<div class="campo"><label for="anos_experiencia">Anos de experiência (opcional)</label><input id="anos_experiencia" name="anos_experiencia" type="number" inputmode="numeric" min="0" max="70" /></div>
+<div class="campo"><label for="unidade">Unidade ou instituição</label><input id="unidade" name="unidade" required minlength="2" maxlength="140" autocomplete="organization" /></div>
+<div class="campo"><label for="nivel_atencao">Nível de atenção</label>
+  <select id="nivel_atencao" name="nivel_atencao" required><option value="">Escolher</option>{NIVEIS.map((c) => <option>{c}</option>)}</select></div>
+<div class="dois">
+  <div class="campo"><label for="provincia">Província</label>
+    <select id="provincia" name="provincia" required><option value="">Escolher</option>{PROVINCIAS.map((c) => <option>{c}</option>)}</select></div>
+  <div class="campo"><label for="municipio">Município (opcional)</label><input id="municipio" name="municipio" maxlength="80" /></div>
+</div>
+<h2>Prática clínica</h2>
+<fieldset><legend>Atende doentes?</legend><div class="opcoes">
+  <label class="opcao"><input type="radio" name="atende_doentes" value="sim" required />Sim</label>
+  <label class="opcao"><input type="radio" name="atende_doentes" value="nao" />Não</label>
+</div></fieldset>
+<div data-clinica hidden>
+  <div class="campo"><label for="doentes_semana">Doentes por semana, em média (opcional)</label>
+    <select id="doentes_semana" name="doentes_semana"><option value="">Escolher</option>{['Menos de 25', '25 a 50', '51 a 100', 'Mais de 100'].map((c) => <option>{c}</option>)}</select></div>
+  <fieldset><legend>Que condições acompanha com frequência? (opcional)</legend><div class="opcoes">
+    {CONDICOES.map((c) => <label class="opcao"><input type="checkbox" name="condicoes" value={c} />{c}</label>)}
+  </div></fieldset>
+</div>
+<fieldset><legend>Já teve formação no PEN da OMS?</legend><div class="opcoes">
+  <label class="opcao"><input type="radio" name="formacao_pen" value="sim" required />Sim</label>
+  <label class="opcao"><input type="radio" name="formacao_pen" value="nao" />Não</label>
+</div></fieldset>

@@ -1,0 +1,11 @@
+{
+  "id": "/", "name": "PEN Angola · Protocolos", "short_name": "PEN Angola", "lang": "pt-AO",
+  "description": "Protocolos clínicos e lacunas de cuidado do PEN Angola",
+  "start_url": "/", "scope": "/", "display": "standalone",
+  "background_color": "#faf6ef", "theme_color": "#faf6ef",
+  "icons": [
+    { "src": "/icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

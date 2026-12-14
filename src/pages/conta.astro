@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import CamposPerfil from '../components/CamposPerfil.astro';
+const temas = [['', 'Automático'], ['claro', 'Claro'], ['escuro', 'Escuro']];
+---
+<Base titulo="Conta" seccao="conta">
+  <div class="contentor estreito">
+    <h1 id="nome-conta">Conta</h1>
+    <p class="lead" id="dados-conta"></p>
+    <div class="botoes" id="ligacao-painel" hidden><a class="botao botao-cheio" href="/painel/">Painel da coordenação</a></div>
+    <section class="painel" id="uso">
+      <h3>Uso sem rede</h3>
+      <p id="copia">A preparar a cópia neste aparelho…</p>
+      <p id="fila" role="status"></p>
+      <button type="button" class="botao" id="enviar">Enviar agora</button>
+    </section>
+    <section class="painel" id="instalar">
+      <h3>Instalar no telemóvel</h3>
+      <div id="instalar-android" hidden><p>Fica com o ícone no ecrã e abre como as outras aplicações.</p><button type="button" class="botao botao-cheio" id="botao-instalar">Instalar</button></div>
+      <div id="instalar-manual">
+        <p><strong>Android:</strong> no Chrome, abra o menu ⋮ e escolha «Adicionar ao ecrã principal».</p>
+        <p><strong>iPhone:</strong> no Safari, toque em Partilhar e em «Adicionar ao ecrã principal». A primeira vez que abrir pelo ícone, com internet, entre de novo.</p>
+      </div>
+    </section>
+    <section class="painel">
+      <h3>Aspecto</h3>
+      <div class="opcoes" role="group" aria-label="Tema">
+        {temas.map(([v, r]) => <label class="opcao"><input type="radio" name="tema" value={v} />{r}</label>)}
+      </div>
+    </section>
+    <details class="painel"><summary><strong>Alterar os meus dados</strong></summary>
+      <form id="perfil" style="margin-top:1rem"><CamposPerfil /><p class="erro" role="alert" hidden></p><button class="botao botao-cheio" type="submit">Guardar alterações</button> <span role="status" id="perfil-ok"></span></form>
+    </details>
+    <details class="painel" id="pin"><summary><strong>Mudar o PIN</strong></summary>
+      <form id="mudar-pin" style="margin-top:1rem">
+        <div class="campo"><label for="actual">PIN actual</label><input id="actual" name="actual" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" required /></div>
+        <div class="campo"><label for="novo">PIN novo, de 6 algarismos</label><input id="novo" name="novo" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{6}" title="6 algarismos" maxlength="6" required /></div>
+        <p class="erro" role="alert" hidden></p><button class="botao botao-cheio" type="submit">Mudar o PIN</button> <span role="status" id="pin-ok"></span>
+      </form>
+    </details>
+    <div class="botoes"><button type="button" class="botao" id="sair">Sair da conta</button></div>
+    <p class="suave pequeno"><a href="/sobre/">Fontes, licença e registo de uso</a></p>
+  </div>
+  <script>
+    import { api } from '../lib/api';
+    import { lerEstado } from '../lib/fila';
+    import { aoEnviar, lerPerfil, ligarClinica, preencher } from '../lib/formulario';
+    import { contarPendentes, enviar, guardarPerfil, instalada, perfil, type Perfil } from '../lib/uso';
+    const $ = (id: string) => document.getElementById(id)!;
+    const mostrar = (p: Perfil) => {
+      $('nome-conta').textContent = p.nome;
+      $('dados-conta').textContent = [p.categoria, p.unidade, p.telefone ?? p.email].filter(Boolean).join(' · ');
+      $('ligacao-painel').hidden = p.papel !== 'coordenacao';
+    };
+    const dados = $('perfil') as HTMLFormElement;
+    const p = perfil();
+    if (p) {
+      mostrar(p);
+      preencher(dados, p);
+      if (p.pin_provisorio) ($('pin') as HTMLDetailsElement).open = true;
+      if (navigator.onLine) api<Perfil>('/eu').then(mostrar).catch(() => {});
+    }
+    ligarClinica(dados);
+    aoEnviar(dados, async () => {
+      const n = await api<Perfil>('/eu', 'PUT', lerPerfil(dados));
+      await guardarPerfil(n);
+      mostrar(n);
+      $('perfil-ok').textContent = 'Guardado.';
+    });
+    const pin = $('mudar-pin') as HTMLFormElement;
+    aoEnviar(pin, async () => {
+      const n = await api<Perfil>('/eu/pin', 'POST', { actual: ($('actual') as HTMLInputElement).value, novo: ($('novo') as HTMLInputElement).value });
+      await guardarPerfil(n);
+      pin.reset();
+      $('pin-ok').textContent = 'PIN alterado.';
+    });
+
+    const fila = async () => {
+      const n = await contarPendentes().catch(() => 0);
+      const ultimo = await lerEstado<string>('ultimo_envio').catch(() => undefined);
+      const quando = ultimo ? ` Último envio: ${new Date(ultimo).toLocaleString('pt-PT', { dateStyle: 'short', timeStyle: 'short' })}.` : '';
+      const registos = n === 1 ? '1 registo de uso' : `${n} registos de uso`;
+      $('fila').textContent = (navigator.onLine
+        ? (n ? `${registos} por enviar.` : 'Registos de uso enviados.')
+        : `Sem rede. ${registos} neste aparelho, para enviar quando houver ligação.`) + quando;
+    };
+    addEventListener('pen:fila', fila);
+    addEventListener('online', fila);
+    addEventListener('offline', fila);
+    fila();
+    $('enviar').addEventListener('click', async () => {
+      const b = $('enviar') as HTMLButtonElement;
+      b.disabled = true;
+      const r = await enviar();
+      b.disabled = false;
+      await fila();
+      if (r === 'sem-rede') $('fila').textContent = 'Não foi possível enviar agora. Os registos continuam guardados.';
+      if (r === 'sem-sessao') $('fila').textContent = 'A sessão expirou. Entre de novo para enviar os registos guardados.';
+    });
+    if (navigator.serviceWorker) navigator.serviceWorker.ready.then(() => { $('copia').textContent = 'Protocolos guardados neste aparelho. Abrem sem internet.'; });
+    else $('copia').textContent = 'Este navegador não permite guardar os protocolos para uso sem rede.';
+
+    if (instalada()) $('instalar').hidden = true;
+    addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      $('instalar-android').hidden = false;
+      $('instalar-manual').hidden = true;
+      $('botao-instalar').onclick = () => (e as unknown as { prompt(): void }).prompt();
+    });
+    addEventListener('appinstalled', () => { $('instalar').hidden = true; });
+
+    const tema = localStorage.getItem('tema') ?? '';
+    document.querySelectorAll<HTMLInputElement>('[name=tema]').forEach((r) => {
+      r.checked = r.value === tema;
+      r.addEventListener('change', () => {
+        if (r.value) { localStorage.setItem('tema', r.value); document.documentElement.dataset.theme = r.value === 'claro' ? 'light' : 'dark'; }
+        else { localStorage.removeItem('tema'); delete document.documentElement.dataset.theme; }
+      });
+    });
+
+    $('sair').addEventListener('click', async () => {
+      await enviar();
+      const n = await contarPendentes();
+      if (n && !navigator.onLine && !confirm(`${n} registos de uso ainda não foram enviados. Ficam neste aparelho e seguem quando voltar a entrar com esta conta. Sem internet, não conseguirá entrar de novo. Sair?`)) return;
+      localStorage.setItem('pen-saiu', '1');
+      await guardarPerfil(null);
+      await api('/sair', 'POST').then(() => localStorage.removeItem('pen-saiu')).catch(() => {});
+      location.replace('/entrar/');
+    });
+  </script>
+</Base>

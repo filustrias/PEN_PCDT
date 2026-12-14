@@ -1,0 +1,441 @@
+titulo: Diabetes tipo 2
+sigla: DM2
+ordem: 2
+cor: petroleo
+estado: oms
+resumo: Testar quem tem sintomas ou risco, tratar por etapas e procurar as complicações a tempo.
+paginas: "19–26"
+sinonimos: [DM, DM2, açúcar no sangue, açúcar, glicemia, glicose, HbA1c, hemoglobina glicada, metformina, gliclazida, sulfonilureia, insulina, pé diabético, retinopatia, cetonas, hipoglicemia, hiperglicemia, proteinúria]
+etapas:
+  - id: quem
+    blocos:
+      - titulo: Testar adultos que
+        pagina: "20"
+        itens:
+          - têm sintomas, ou
+          - "têm mais de 40 anos e excesso de peso (IMC > 25) ou obesidade (IMC > 30), ou"
+          - cumprem os critérios das directrizes nacionais
+      - titulo: Factores de risco
+        pagina: "20"
+        itens:
+          - Excesso de peso ou obesidade
+          - Inactividade física
+          - Parente de primeiro grau com diabetes
+          - História de diabetes gestacional ou pré-eclâmpsia
+          - História de doença cardiovascular, hipertensão ou dislipidemia
+  - id: avaliar
+    blocos:
+      - titulo: Sintomas
+        pagina: "20"
+        itens: ["Urinar muito, muita sede, perda de peso inexplicável, muita fome, alterações da visão, cansaço."]
+      - titulo: Sinais de gravidade
+        pagina: "20"
+        tipo: alerta
+        itens:
+          - Desidratação grave
+          - Respiração de Kussmaul
+          - Alteração do nível de consciência
+          - "Complicações: doença coronária aguda, AVC, doença renal, perda de visão, pé diabético"
+  - id: diagnosticar
+    blocos:
+      - titulo: Valores de diagnóstico
+        pagina: "21"
+        tipo: tabela
+        colunas: [Teste, Diagnóstico]
+        linhas:
+          - ["Glicose plasmática em jejum (8–14 horas)", "≥ 7,0 mmol/L (126 mg/dl)"]
+          - ["Glicose plasmática ao acaso", "≥ 11,1 mmol/L (200 mg/dl)"]
+          - ["2 horas após 75 g de glicose", "≥ 11,1 mmol/L (200 mg/dl)"]
+          - ["HbA1c", "≥ 6,5% (48 mmol/mol)"]
+      - titulo: Que teste escolher
+        pagina: "21"
+        itens:
+          - "A glicose em jejum é a mais prática e de baixo custo."
+          - "O teste ao acaso serve para confirmar em quem tem sintomas. É o menos exacto: um resultado negativo não exclui diabetes."
+          - "Sem laboratório, podem usar-se aparelhos no ponto de atendimento para a glicose."
+  - id: tratar
+    blocos:
+      - titulo: Meta
+        pagina: "22, 26"
+        tipo: tabela
+        colunas: [Medida, Meta]
+        linhas:
+          - [HbA1c, "< 7%"]
+          - ["Glicose em jejum, quando não há HbA1c", "< 7,0 mmol/L (126 mg/dl)"]
+          - ["Hipoglicemia grave frequente, complicações graves ou baixa esperança de vida", "Menos rigorosa, por exemplo HbA1c < 8%"]
+      - titulo: Medicamentos por linha
+        pagina: "22"
+        itens:
+          - "1.ª linha: metformina"
+          - "2.ª linha: sulfonilureia, por exemplo gliclazida"
+          - "3.ª linha: insulina humana, iniciada e controlada conforme as práticas nacionais"
+      - titulo: Pressão arterial e estatina
+        pagina: "22"
+        itens:
+          - "Tratar a hipertensão quando PAS ≥ 130 e/ou PAD ≥ 80 mmHg."
+          - "Estatina para todas as pessoas com DM2 e mais de 40 anos, só se isso não prejudicar o acesso aos medicamentos para a glicose e a pressão arterial."
+      - titulo: Estilo de vida
+        pagina: "22"
+        itens:
+          - "Aconselhar sobre alimentação, actividade física e tabaco no diagnóstico, todos os anos e sempre que o tratamento mudar."
+          - "A educação em grupo é eficaz e mais barata do que a individual."
+      - titulo: Hipoglicemia grave (< 2,8 mmol/L ou 50 mg/dl) ou sinais
+        pagina: "25"
+        tipo: alerta
+        itens:
+          - "Consciente: dar uma bebida açucarada."
+          - "Inconsciente: 20–50 ml de glicose a 50% IV, durante 1 a 3 minutos."
+      - titulo: Hiperglicemia grave (> 18 mmol/L ou 325 mg/dl, com cetonas 2+) ou sinais
+        pagina: "25"
+        tipo: alerta
+        itens:
+          - "NaCl 0,9% IV: 1 litro em 2 horas; continuar com 1 litro a cada 4 horas."
+          - Referenciar para o hospital.
+  - id: acompanhar
+    blocos:
+      - titulo: O que fazer e quando
+        pagina: "25–26"
+        tipo: tabela
+        colunas: [Avaliação, Quando]
+        linhas:
+          - [Controlo glicémico, "A cada 3 meses até controlar; depois, a cada 6 meses"]
+          - [Pressão arterial, Em cada consulta programada]
+          - ["Pés: procurar úlceras", Em cada consulta]
+          - ["Risco de amputação: pulsos, monofilamento, úlceras, calosidades", Uma vez por ano]
+          - [Proteinúria, Uma vez por ano]
+          - ["Exame da retina, com pupila dilatada", "No diagnóstico e de 2 em 2 anos, ou conforme o oftalmologista"]
+      - titulo: Proteger os rins
+        pagina: "19"
+        itens: ["IECA na albuminúria persistente."]
+  - id: referenciar
+    blocos:
+      - titulo: Referenciar para um nível superior
+        pagina: "23–26"
+        itens:
+          - Cetonas na urina ≥ 2+
+          - "Glicose > 18 mmol/L sem melhoria em 3–5 dias de gliclazida"
+          - "Meta não atingida com metformina e gliclazida nas doses do protocolo, apesar da adesão: iniciar insulina"
+          - "Úlcera no pé ou ausência de pulso"
+          - Proteinúria positiva
+          - "Exame da retina, no diagnóstico e de 2 em 2 anos"
+fluxogramas:
+  - id: dm2-tratamento
+    titulo: Tratamento por etapas
+    etapa: tratar
+    pagina: "23–24"
+    inicio: glicose
+    nos:
+      glicose:
+        tipo: pergunta
+        texto: Diabetes tipo 2 confirmada. Qual é a glicose plasmática?
+        opcoes:
+          - { rotulo: "Até 18 mmol/L (325 mg/dl)", para: estilo }
+          - { rotulo: "Mais de 18 mmol/L (325 mg/dl)", para: cetonas }
+      estilo:
+        tipo: accao
+        texto: Aconselhar sobre alimentação e actividade física
+        detalhe: Reavaliar em 3 meses.
+        opcoes:
+          - { rotulo: "Meta atingida", para: manter }
+          - { rotulo: "Meta não atingida", para: met500 }
+      met500:
+        tipo: accao
+        texto: "Iniciar metformina 500 mg, 1 vez por dia"
+        detalhe: Aconselhar sobre alimentação, actividade física e adesão em todas as consultas. Reavaliar a cada 3 meses.
+        opcoes:
+          - { rotulo: "Meta atingida", para: manter }
+          - { rotulo: "Meta não atingida", para: met1000 }
+      met1000:
+        tipo: accao
+        texto: "Aumentar a metformina para 1000 mg, 1 vez por dia"
+        detalhe: Reavaliar em 3 meses.
+        opcoes:
+          - { rotulo: "Meta atingida", para: manter }
+          - { rotulo: "Meta não atingida", para: met2000 }
+      met2000:
+        tipo: accao
+        texto: "Aumentar a metformina para 1000 mg, 2 vezes por dia"
+        detalhe: Reavaliar em 3 meses.
+        opcoes:
+          - { rotulo: "Meta atingida", para: manter }
+          - { rotulo: "Meta não atingida", para: glic80 }
+      glic80:
+        tipo: accao
+        texto: "Adicionar gliclazida 80 mg, 1 vez por dia"
+        detalhe: Aconselhar sobre hipoglicemia em todas as consultas seguintes. Reavaliar em 3 meses.
+        opcoes:
+          - { rotulo: "Meta atingida", para: manter }
+          - { rotulo: "Meta não atingida", para: glic160 }
+      glic160:
+        tipo: accao
+        texto: "Aumentar a gliclazida para 80 mg, 2 vezes por dia"
+        detalhe: Reavaliar em 3 meses.
+        opcoes:
+          - { rotulo: "Meta atingida", para: manter }
+          - { rotulo: "Meta não atingida, apesar da adesão", para: insulina }
+      insulina:
+        tipo: referir
+        texto: Referenciar para iniciar insulina
+        detalhe: Se forem mais acessíveis do que a insulina, podem usar-se antes dela inibidores da DPP-4, inibidores do SGLT2 ou pioglitazona.
+      manter:
+        tipo: fim
+        texto: Manter o tratamento e vigiar
+        detalhe: Controlo glicémico a cada 3 meses até estar controlada, depois a cada 6 meses. Não esquecer pés, retina, proteinúria e pressão arterial.
+      cetonas:
+        tipo: pergunta
+        texto: Testar as cetonas na urina
+        opcoes:
+          - { rotulo: "2+ ou mais", para: hospital }
+          - { rotulo: "Menos de 2+", para: glicurg }
+      hospital:
+        tipo: referir
+        texto: Referenciar para o hospital
+        detalhe: Iniciar NaCl 0,9% IV, 1 litro em 2 horas, e continuar com 1 litro a cada 4 horas (p. 25).
+      glicurg:
+        tipo: accao
+        texto: "Iniciar gliclazida 80 mg, 2 vezes por dia"
+        detalhe: Aconselhar sobre alimentação, actividade física e adesão. Reavaliar em 3–5 dias.
+        opcoes:
+          - { rotulo: "Melhorou", para: gliccont }
+          - { rotulo: "Sem melhoria", para: referir }
+      gliccont:
+        tipo: accao
+        texto: "Continuar a gliclazida, a alimentação e a actividade física"
+        detalhe: Reavaliar em 2–3 meses.
+        opcoes:
+          - { rotulo: "Meta atingida", para: manter }
+          - { rotulo: "Meta não atingida", para: referir }
+      referir:
+        tipo: referir
+        texto: Referenciar para um nível superior de cuidados
+accoes:
+  - id: dm-testar
+    etapa: quem
+    accao: Testar a glicose
+    elegivel: "Adultos com sintomas, ou com mais de 40 anos e IMC > 25"
+    prazo: null
+    lacuna: Pessoa elegível sem teste de glicose registado
+    tipo: rastreio
+    base: explicita
+    pagina: "20"
+    registo: Teste, valor e data
+  - id: dm-negativo
+    etapa: diagnosticar
+    accao: Não excluir diabetes com um teste ao acaso negativo
+    elegivel: Pessoas com sintomas e glicose ao acaso abaixo de 11,1 mmol/L
+    prazo: null
+    lacuna: Sintomas e teste ao acaso negativo, sem glicose em jejum nem HbA1c
+    tipo: diagnostico
+    base: interpretada
+    pagina: "21"
+    registo: Segundo teste e data
+  - id: dm-estilo
+    etapa: tratar
+    accao: Aconselhar sobre alimentação, actividade física e tabaco
+    elegivel: Todas as pessoas com diabetes
+    prazo: No diagnóstico, todos os anos e em cada mudança de tratamento
+    lacuna: Mais de 12 meses, ou mudança de tratamento, sem aconselhamento registado
+    tipo: tratamento
+    base: explicita
+    pagina: "22"
+    registo: Aconselhamento e data
+  - id: dm-metformina
+    etapa: tratar
+    accao: Iniciar metformina
+    elegivel: Glicose até 18 mmol/L e meta não atingida só com estilo de vida
+    prazo: 3 meses após o diagnóstico
+    lacuna: Fora da meta aos 3 meses, sem medicamento nem motivo registado
+    tipo: tratamento
+    base: explicita
+    pagina: "23"
+    registo: Medicamento e dose, ou o motivo da não prescrição
+    indicador: "DM O1 da OMS 2023 (tratamento farmacológico)"
+  - id: dm-cetonas
+    etapa: tratar
+    accao: Testar cetonas na urina
+    elegivel: "Glicose > 18 mmol/L (325 mg/dl)"
+    prazo: Na mesma consulta
+    lacuna: "Glicose > 18 mmol/L sem teste de cetonas registado"
+    tipo: monitorizacao
+    base: explicita
+    pagina: "23"
+    registo: Resultado das cetonas
+  - id: dm-intensificar
+    etapa: tratar
+    accao: Passar à etapa seguinte do tratamento
+    elegivel: Pessoas fora da meta na reavaliação
+    prazo: A cada 3 meses
+    lacuna: Fora da meta, sem subir de etapa nem motivo registado
+    tipo: intensificacao
+    base: explicita
+    pagina: "23–24"
+    registo: Glicose ou HbA1c, etapa actual e alteração
+  - id: dm-hipoglicemia
+    palavras: açúcar baixo
+    etapa: tratar
+    accao: Aconselhar sobre hipoglicemia
+    elegivel: Pessoas que tomam gliclazida
+    prazo: Em todas as consultas
+    lacuna: Toma gliclazida e não recebeu aconselhamento sobre hipoglicemia
+    tipo: tratamento
+    base: explicita
+    pagina: "24"
+    registo: Aconselhamento
+  - id: dm-estatina
+    etapa: tratar
+    accao: Dar uma estatina
+    elegivel: Pessoas com DM2 e mais de 40 anos
+    prazo: null
+    lacuna: DM2 e mais de 40 anos, sem estatina nem motivo registado
+    tipo: tratamento
+    base: explicita
+    pagina: "19, 22"
+    registo: Estatina e dose, ou o motivo
+    indicador: "DM O2 da OMS 2023"
+    nota: O PEN condiciona esta acção a não prejudicar o acesso aos medicamentos para a glicose e a pressão arterial.
+  - id: dm-pa-tratar
+    etapa: tratar
+    accao: Tratar a hipertensão
+    elegivel: "Pessoas com diabetes e PA ≥ 130 e/ou ≥ 80 mmHg"
+    prazo: null
+    lacuna: "Diabetes e PA ≥ 130/80 mmHg, sem tratamento nem motivo registado"
+    tipo: tratamento
+    base: explicita
+    pagina: "22"
+    registo: PA e tratamento
+    indicador: "DM O4 da OMS 2023"
+  - id: dm-ieca
+    etapa: tratar
+    accao: Dar um IECA
+    elegivel: Pessoas com albuminúria persistente
+    prazo: null
+    lacuna: Albuminúria persistente, sem IECA nem motivo registado
+    tipo: tratamento
+    base: explicita
+    pagina: "19"
+    registo: Albuminúria e medicamento
+  - id: dm-pa-medir
+    etapa: acompanhar
+    accao: Medir a pressão arterial
+    elegivel: Todas as pessoas com diabetes
+    prazo: Em cada consulta programada
+    lacuna: Consulta de diabetes sem PA registada
+    tipo: monitorizacao
+    base: explicita
+    pagina: "25"
+    registo: PA
+  - id: dm-glicemia
+    etapa: acompanhar
+    accao: Avaliar o controlo glicémico
+    elegivel: Todas as pessoas com diabetes
+    prazo: A cada 3 meses até controlar; depois, a cada 6 meses
+    lacuna: Prazo ultrapassado, sem HbA1c nem glicose em jejum
+    tipo: monitorizacao
+    base: explicita
+    pagina: "26"
+    registo: HbA1c ou glicose em jejum, e data
+  - id: dm-controlo
+    etapa: acompanhar
+    accao: Atingir a meta glicémica
+    elegivel: Pessoas com diabetes em tratamento
+    prazo: null
+    lacuna: "Último valor acima da meta (HbA1c ≥ 7% ou glicose em jejum ≥ 7,0 mmol/L), ou desconhecido"
+    tipo: controlo
+    base: interpretada
+    pagina: "22, 26"
+    registo: Último valor e meta da pessoa
+    indicador: "DM O8 da OMS 2023 (aos 3–6 meses); o DM C4 usa HbA1c < 8%"
+  - id: dm-pes
+    palavras: pé diabético, ferida no pé
+    etapa: acompanhar
+    accao: Examinar os pés à procura de úlceras
+    elegivel: Todas as pessoas com diabetes
+    prazo: Em cada consulta
+    lacuna: Última consulta sem exame dos pés registado
+    tipo: monitorizacao
+    base: explicita
+    pagina: "25"
+    registo: Exame dos pés
+    indicador: "DM O6 da OMS 2023"
+    nota: A p. 19 fala de inspecção a cada 3–6 meses por pessoal treinado.
+  - id: dm-amputacao
+    palavras: pé diabético, monofilamento, neuropatia
+    etapa: acompanhar
+    accao: Avaliar o risco de amputação
+    elegivel: Todas as pessoas com diabetes
+    prazo: Uma vez por ano
+    lacuna: Mais de 12 meses sem avaliação de pulsos, sensibilidade, úlceras e calosidades
+    tipo: monitorizacao
+    base: explicita
+    pagina: "25"
+    registo: Pulsos, monofilamento, lesões e data
+  - id: dm-rim
+    palavras: rins, nefropatia, urina, albumina
+    etapa: acompanhar
+    accao: Testar a proteinúria
+    elegivel: Todas as pessoas com diabetes
+    prazo: Uma vez por ano
+    lacuna: Mais de 12 meses sem teste de proteinúria
+    tipo: monitorizacao
+    base: explicita
+    pagina: "25"
+    registo: Resultado e data
+    indicador: "DM O5 da OMS 2023 (usa albumina/creatinina ou TFGe)"
+  - id: dm-retina
+    palavras: olhos, visão, fundo do olho, retinopatia
+    etapa: acompanhar
+    accao: Referenciar para exame da retina
+    elegivel: Todas as pessoas com diabetes tipo 2
+    prazo: No diagnóstico e de 2 em 2 anos
+    lacuna: Sem referência para exame da retina no diagnóstico ou nos últimos 2 anos
+    tipo: monitorizacao
+    base: explicita
+    pagina: "25"
+    registo: Referência e data
+    indicador: "DM O7 da OMS 2023"
+  - id: dm-ref-cetonas
+    etapa: referenciar
+    accao: Referenciar a hiperglicemia com cetonas
+    elegivel: "Glicose > 18 mmol/L e cetonas ≥ 2+"
+    prazo: Na mesma consulta
+    lacuna: Cetonas 2+ ou mais, sem referência registada
+    tipo: referencia
+    base: explicita
+    pagina: "23, 25"
+    registo: Referência e hora
+  - id: dm-ref-insulina
+    etapa: referenciar
+    accao: Referenciar para iniciar insulina
+    elegivel: Fora da meta com metformina e gliclazida nas doses do protocolo, apesar da adesão
+    prazo: Na reavaliação
+    lacuna: Última etapa esgotada, sem referência registada
+    tipo: referencia
+    base: explicita
+    pagina: "24"
+    registo: Referência e motivo
+  - id: dm-ref-pe
+    palavras: pé diabético, ferida no pé
+    etapa: referenciar
+    accao: Referenciar a úlcera ou a ausência de pulso no pé
+    elegivel: Pessoas com úlcera no pé ou sem pulso palpável
+    prazo: Na mesma consulta
+    lacuna: Úlcera ou ausência de pulso, sem referência registada
+    tipo: referencia
+    base: explicita
+    pagina: "25"
+    registo: Achado e referência
+  - id: dm-ref-rim
+    etapa: referenciar
+    accao: Referenciar a proteinúria positiva
+    elegivel: Pessoas com teste de proteinúria positivo
+    prazo: null
+    lacuna: Proteinúria positiva, sem referência registada
+    tipo: referencia
+    base: explicita
+    pagina: "25"
+    registo: Resultado e referência
+porDecidir:
+  - "O que medir onde não há HbA1c, e com que frequência."
+  - "Contra-indicações e ajuste de dose (por exemplo, metformina na insuficiência renal). O PEN não os descreve."
+  - "Quem inicia a insulina em Angola, e em que nível de atenção."
+  - "A referência aos 3 meses: a p. 26 manda referenciar se a meta não for atingida em 3 meses, mas o fluxograma das p. 23–24 manda subir de etapa. A aplicação segue o fluxograma."

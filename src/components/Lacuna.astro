@@ -1,0 +1,24 @@
+---
+import type { Lacuna } from '../lib/conteudo';
+import { rotuloEtapa, rotuloTipo } from '../lib/conteudo';
+interface Props { l: Lacuna; mostrarProtocolo?: boolean }
+const { l, mostrarProtocolo = false } = Astro.props;
+---
+<details class={`lacuna cor-${l.cor}`} id={l.id} data-tipo={l.tipo} data-protocolo={l.slug}>
+  <summary>
+    <span class="etiqueta">{mostrarProtocolo ? `${l.protocolo} · ` : ''}{rotuloTipo(l.tipo)}</span>
+    <strong>{l.lacuna}</strong>
+    <span class="ligacao-ver">Como fechar</span>
+  </summary>
+  <dl>
+    <dt>O que fazer</dt><dd><strong>{l.accao}</strong></dd>
+    <dt>A quem</dt><dd>{l.elegivel}</dd>
+    <dt>Prazo</dt><dd>{l.prazo ?? 'O PEN não define prazo.'}</dd>
+    <dt>O que registar</dt><dd>{l.registo}</dd>
+    {l.indicador && <><dt>Indicador relacionado</dt><dd>{l.indicador}</dd></>}
+    {l.nota && <><dt>Nota</dt><dd>{l.nota}</dd></>}
+    <dt>Origem</dt>
+    <dd>PEN da OMS, p. {l.pagina}. {l.base === 'explicita' ? 'A acção está escrita no PEN.' : 'Leitura da equipa a partir do PEN, por validar.'}</dd>
+    {mostrarProtocolo && <dd style="margin-top:.8rem"><a href={`/protocolos/${l.slug}/#${l.etapa}`}>Abrir em {l.protocolo}, {rotuloEtapa(l.etapa)}</a></dd>}
+  </dl>
+</details>

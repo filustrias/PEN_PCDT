@@ -1,0 +1,252 @@
+titulo: Hipertensão arterial
+sigla: HTA
+ordem: 1
+cor: terracota
+estado: oms
+resumo: Medir bem, confirmar em dois dias diferentes, tratar até à meta e não perder de vista.
+paginas: "15–16"
+sinonimos: [tensão alta, pressão alta, pressão arterial, tensão arterial, hipertenso, HTA, PA, TA, anti-hipertensivo, amlodipina, losartan, enalapril, hidroclorotiazida, IECA, BRA, diurético]
+etapas:
+  - id: quem
+    blocos:
+      - titulo: Medir a pressão arterial é mais importante em adultos que
+        pagina: "15"
+        itens:
+          - já tiveram um ataque cardíaco ou AVC
+          - têm diabetes
+          - têm doença renal crónica
+          - são obesos
+          - consomem tabaco
+          - têm história familiar de ataque cardíaco ou AVC
+  - id: avaliar
+    blocos:
+      - titulo: Como medir
+        pagina: "15"
+        itens:
+          - "Pessoa sentada, costas apoiadas, pernas descruzadas, bexiga vazia, em repouso há 5 minutos e sem falar."
+          - "Braçadeira do tamanho certo, guiando-se pelas linhas marcadas nela. Braço com mais de 32 cm de circunferência: braçadeira grande."
+          - "Na avaliação inicial, é preferível medir nos dois braços e depois usar o braço com o valor mais alto."
+          - "Primeira vez que a pessoa mede a PA: fazer pelo menos duas leituras e usar a segunda."
+      - titulo: A maioria não tem sintomas
+        pagina: "15"
+        tipo: alerta
+        itens: ["Medir a pressão arterial é a única forma de diagnosticar a hipertensão."]
+  - id: diagnosticar
+    blocos:
+      - titulo: Hipertensão, se em duas visitas em dias diferentes
+        pagina: "16"
+        itens:
+          - "PA sistólica ≥ 140 mmHg em ambos os dias, e/ou"
+          - "PA diastólica ≥ 90 mmHg em ambos os dias."
+  - id: tratar
+    blocos:
+      - titulo: Meta
+        pagina: "16"
+        tipo: tabela
+        colunas: [Pessoa, Meta]
+        linhas:
+          - [A maioria das pessoas, "PAS < 140 e PAD < 90 mmHg"]
+          - [Com diabetes ou risco cardiovascular elevado, "Certas directrizes recomendam PAS < 130 e PAD < 80 mmHg"]
+      - titulo: Sem medicamentos
+        pagina: "16"
+        itens:
+          - "Aconselhar sobre alimentação saudável, actividade física, danos do tabaco e uso nocivo de álcool. É parte essencial do tratamento."
+          - "É muitas vezes o primeiro passo com PAS 130–139 e/ou PAD 80–89 mmHg, sem outros factores de risco cardiovascular."
+      - titulo: Com medicamentos
+        pagina: "16"
+        itens:
+          - "Quatro classes principais: inibidores da ECA (IECA), bloqueadores dos receptores da angiotensina (BRA), bloqueadores dos canais de cálcio (BCC), tiazidas e diuréticos semelhantes."
+          - "Pode usar-se qualquer das quatro, salvo contra-indicação específica."
+          - "O tratamento adequado exige, em geral, uma combinação de medicamentos."
+      - titulo: Quando considerar medicamentos, conforme o risco cardiovascular
+        pagina: "13"
+        tipo: tabela
+        colunas: [Risco a 10 anos, Considerar se PA persistente]
+        linhas:
+          - ["> 20%", "≥ 130/80 mmHg"]
+          - ["10–20%", "≥ 140/90 mmHg"]
+          - ["< 10%", "≥ 140/90 mmHg, conforme a política nacional"]
+      - titulo: O PEN não traz doses
+        pagina: "16"
+        tipo: alerta
+        itens: ["O PEN remete para os exemplos de protocolo do módulo E do HEARTS. O esquema para Angola está por escolher pelo grupo técnico."]
+  - id: acompanhar
+    blocos:
+      - titulo: Intervalo conforme o risco cardiovascular
+        pagina: "14"
+        tipo: tabela
+        colunas: [Risco a 10 anos, Próxima consulta]
+        linhas:
+          - ["> 20%", "A cada 3 meses"]
+          - ["10–20%", "A cada 3–6 meses"]
+          - ["5–10%", "A cada 3 meses até atingir as metas; depois, a cada 6–9 meses"]
+          - ["< 5%", "Aos 12 meses, se não iniciou tratamento"]
+fluxogramas:
+  - id: hta-fluxo
+    titulo: Da medição à decisão
+    etapa: diagnosticar
+    pagina: "13, 15–16"
+    inicio: medir
+    nos:
+      medir:
+        tipo: pergunta
+        texto: Qual é a PA nesta consulta?
+        detalhe: Pessoa sentada, em repouso há 5 minutos. Se for a primeira medição, faça duas leituras e use a segunda.
+        opcoes:
+          - { rotulo: "≥ 140 e/ou ≥ 90 mmHg", para: outrodia }
+          - { rotulo: "130–139 e/ou 80–89 mmHg", para: intermedia }
+          - { rotulo: "< 130 e < 80 mmHg", para: normal }
+      outrodia:
+        tipo: pergunta
+        texto: A PA também estava ≥ 140 e/ou ≥ 90 mmHg noutro dia?
+        opcoes:
+          - { rotulo: "Sim", para: hta }
+          - { rotulo: "Não, estava abaixo", para: naoconfirma }
+          - { rotulo: "Ainda não foi medida noutro dia", para: repetir }
+      repetir:
+        tipo: fim
+        texto: Marcar nova medição noutro dia
+        detalhe: Sem a segunda medição, o diagnóstico fica em aberto. É aqui que surge a lacuna de diagnóstico. Uma PA persistente acima de 160–170/100–105 mmHg já coloca a pessoa em risco cardiovascular elevado (PEN, p. 14).
+      naoconfirma:
+        tipo: fim
+        texto: Hipertensão não confirmada
+        detalhe: O critério exige valores elevados em ambos os dias. Aconselhe sobre estilo de vida e combine nova medição.
+      hta:
+        tipo: pergunta
+        texto: Hipertensão confirmada. Qual é o risco cardiovascular?
+        detalhe: Aconselhe sempre sobre estilo de vida.
+        opcoes:
+          - { rotulo: "Mais de 20%, ou já teve evento cardiovascular", para: alto }
+          - { rotulo: "10–20%", para: medio }
+          - { rotulo: "Menos de 10%", para: baixo }
+      alto:
+        tipo: fim
+        texto: Tratamento farmacológico e estatina
+        detalhe: Considerar anti-hipertensivo com PA persistente ≥ 130/80 mmHg e dar uma estatina. Consulta a cada 3 meses. Sem redução do risco em 6 meses, referenciar.
+      medio:
+        tipo: fim
+        texto: Considerar tratamento farmacológico
+        detalhe: Com PA persistente ≥ 140/90 mmHg. Consulta a cada 3–6 meses.
+      baixo:
+        tipo: fim
+        texto: Considerar tratamento conforme a política nacional
+        detalhe: Com PA persistente ≥ 140/90 mmHg. Risco de 5–10%, consulta a cada 3 meses até à meta e depois a cada 6–9 meses.
+      intermedia:
+        tipo: pergunta
+        texto: O risco cardiovascular é superior a 20%, ou a pessoa tem diabetes?
+        opcoes:
+          - { rotulo: "Sim", para: baixar }
+          - { rotulo: "Não", para: estilo }
+      baixar:
+        tipo: fim
+        texto: Considerar tratamento se a PA persistir ≥ 130/80 mmHg
+        detalhe: O PEN indica este limiar no risco superior a 20% (p. 13) e na diabetes (p. 22).
+      estilo:
+        tipo: fim
+        texto: Aconselhar sobre estilo de vida
+        detalhe: É o primeiro passo habitual quando não há outros factores de risco cardiovascular.
+      normal:
+        tipo: fim
+        texto: PA abaixo dos limiares
+        detalhe: Registe o valor. Se a pessoa tiver mais de 40 anos ou factores de risco, calcule o risco cardiovascular.
+accoes:
+  - id: hta-medir
+    etapa: avaliar
+    accao: Medir e registar a pressão arterial
+    elegivel: Adultos com enfarte ou AVC prévio, diabetes, doença renal crónica, obesidade, tabagismo ou história familiar de enfarte ou AVC
+    prazo: null
+    lacuna: Adulto com um destes factores foi atendido sem PA registada
+    tipo: rastreio
+    base: explicita
+    pagina: "15"
+    registo: PA e data
+    indicador: "HTA O2 da OMS 2023 (PA registada em todos os adultos ≥ 18 anos atendidos)"
+  - id: hta-tecnica
+    etapa: avaliar
+    accao: Fazer pelo menos duas leituras na primeira medição e usar a segunda
+    elegivel: Pessoas que medem a PA pela primeira vez
+    prazo: Na mesma consulta
+    lacuna: Primeira avaliação decidida com uma única leitura
+    tipo: diagnostico
+    base: explicita
+    pagina: "15"
+    registo: As duas leituras
+  - id: hta-confirmar
+    etapa: diagnosticar
+    accao: Repetir a medição noutro dia para confirmar o diagnóstico
+    elegivel: Adultos com PA ≥ 140 e/ou ≥ 90 mmHg numa consulta, sem diagnóstico
+    prazo: null
+    lacuna: PA elevada numa consulta, sem segunda medição em dia diferente
+    tipo: diagnostico
+    base: explicita
+    pagina: "16"
+    registo: PA e data das duas visitas
+  - id: hta-diagnostico
+    etapa: diagnosticar
+    accao: Registar o diagnóstico de hipertensão
+    elegivel: Adultos com PA ≥ 140 e/ou ≥ 90 mmHg em dois dias diferentes
+    prazo: Na segunda visita
+    lacuna: Critério cumprido em duas visitas, sem diagnóstico escrito
+    tipo: diagnostico
+    base: interpretada
+    pagina: "16"
+    registo: Diagnóstico e data
+  - id: hta-estilo
+    etapa: tratar
+    accao: Aconselhar sobre alimentação, actividade física, tabaco e álcool
+    elegivel: Todas as pessoas com hipertensão; e com PA 130–139/80–89 mmHg sem outros factores de risco
+    prazo: null
+    lacuna: Pessoa com PA elevada sem aconselhamento registado
+    tipo: tratamento
+    base: explicita
+    pagina: "16"
+    registo: Aconselhamento e temas abordados
+  - id: hta-medicar
+    etapa: tratar
+    accao: Considerar e decidir o tratamento farmacológico
+    elegivel: "PA persistente ≥ 140/90 mmHg, ou ≥ 130/80 mmHg com risco cardiovascular superior a 20%"
+    prazo: null
+    lacuna: Limiar atingido, sem prescrição nem motivo registado para não prescrever
+    tipo: tratamento
+    base: interpretada
+    pagina: "13, 16"
+    registo: Medicamento e dose, ou o motivo da não prescrição
+    nota: O PEN diz «considerar». Abaixo de 10% de risco, remete para a política nacional.
+  - id: hta-intensificar
+    etapa: tratar
+    accao: Ajustar o tratamento quando a PA está acima da meta
+    elegivel: Pessoas em tratamento com PA acima da meta
+    prazo: null
+    lacuna: PA acima da meta, sem alteração do tratamento nem motivo registado
+    tipo: intensificacao
+    base: interpretada
+    pagina: "16"
+    registo: PA, alteração feita ou motivo
+    nota: O PEN diz que o tratamento exige em geral uma combinação, mas não descreve os passos. O HEARTS descreve-os.
+  - id: hta-controlo
+    etapa: acompanhar
+    accao: Atingir a meta de pressão arterial
+    elegivel: Pessoas em tratamento
+    prazo: null
+    lacuna: "Última PA ≥ 140 e/ou ≥ 90 mmHg, ou desconhecida"
+    tipo: controlo
+    base: interpretada
+    pagina: "16"
+    registo: Última PA e data
+    indicador: "HTA C4 da OMS 2023 (em tratamento há ≥ 3 meses)"
+  - id: hta-seguimento
+    etapa: acompanhar
+    accao: Rever no intervalo definido pelo risco cardiovascular
+    elegivel: Pessoas com hipertensão em seguimento
+    prazo: "3 meses (risco > 20%), 3–6 meses (10–20%), 3 meses até à meta e depois 6–9 (5–10%)"
+    lacuna: Data de retorno ultrapassada, sem consulta
+    tipo: continuidade
+    base: explicita
+    pagina: "14"
+    registo: Risco e data da próxima consulta
+    indicador: "HTA O9 da OMS 2023 (sem acompanhamento há 12 meses)"
+porDecidir:
+  - Qual dos protocolos de medicamentos do HEARTS usar em Angola, com que fármacos e doses.
+  - Se a meta em pessoas com diabetes ou risco elevado é < 130/80 mmHg.
+  - Em quanto tempo repetir uma PA elevada para confirmar o diagnóstico. O PEN não define.
+  - Contra-indicações e precauções de cada classe (por exemplo, IECA e BRA na gravidez). O PEN não as descreve.

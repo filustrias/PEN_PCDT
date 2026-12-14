@@ -1,0 +1,120 @@
+/* ==========================================================================
+   PEN Angola — estilos do site
+   Paleta de terra: papel quente, terracota, petróleo, ocre e savana.
+   Todos os pares de texto foram verificados (≥ 4,5:1) nos dois temas.
+   ========================================================================== */
+
+:root {
+  --fonte-titulos: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --fonte-texto: 'Source Sans 3 Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --papel: #faf6ef;
+  --superficie: #ffffff;
+  --tinta: #1e2629;
+  --tinta-suave: #56616a;
+  --linha: #e6ddcf;
+
+  --terracota: #a3412a;
+  --petroleo: #1b5a61;
+  --ocre: #8a5d0b;          /* versão para texto; a cor de preenchimento é --ocre-vivo */
+  --ocre-vivo: #d9a43c;
+  --savana: #4b6a31;
+
+  --terracota-claro: #f6e2d8;
+  --petroleo-claro: #ddebea;
+  --ocre-claro: #f6eacb;
+  --savana-claro: #e4ecd7;
+  --terracota-tinta: #6b2817;
+
+  --sombra: 0 1px 2px rgb(60 40 20 / .06), 0 6px 20px rgb(60 40 20 / .06);
+  --raio: 14px;
+  --largura-texto: 46rem;
+  --largura-site: 76rem;
+
+  color-scheme: light;
+}
+
+/* Tema escuro: preferência do sistema, salvo escolha manual pelo claro */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #121719;
+    --superficie: #1a2124;
+    --tinta: #ece6db;
+    --tinta-suave: #a9b2b7;
+    --linha: #2c3538;
+    --terracota: #f0907a;
+    --petroleo: #82c8cc;
+    --ocre: #e6ba5e;
+    --ocre-vivo: #c9973a;
+    --savana: #aacb8c;
+    --terracota-claro: #3b231c;
+    --petroleo-claro: #16302f;
+    --ocre-claro: #372d16;
+    --savana-claro: #243019;
+    --terracota-tinta: #f7d3c6;
+    --sombra: 0 1px 2px rgb(0 0 0 / .3), 0 6px 20px rgb(0 0 0 / .25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #121719;
+  --superficie: #1a2124;
+  --tinta: #ece6db;
+  --tinta-suave: #a9b2b7;
+  --linha: #2c3538;
+  --terracota: #f0907a;
+  --petroleo: #82c8cc;
+  --ocre: #e6ba5e;
+  --ocre-vivo: #c9973a;
+  --savana: #aacb8c;
+  --terracota-claro: #3b231c;
+  --petroleo-claro: #16302f;
+  --ocre-claro: #372d16;
+  --savana-claro: #243019;
+  --terracota-tinta: #f7d3c6;
+  --sombra: 0 1px 2px rgb(0 0 0 / .3), 0 6px 20px rgb(0 0 0 / .25);
+  color-scheme: dark;
+}
+
+/* Variáveis usadas pelos componentes vindos do livro (RE-AIM, CFIR) */
+:root {
+  --bs-body-color: var(--tinta);
+  --bs-body-bg: var(--superficie);
+  --pen-accent: var(--petroleo);
+  --pen-accent-bg: var(--petroleo-claro);
+  --pen-muted: var(--tinta-suave);
+  --pen-h1: var(--tinta);
+  --pen-h3: var(--petroleo);
+  --pen-accent-solid: var(--petroleo);
+  --pen-accent-solid-ink: var(--superficie);
+  --pen-gap-bg: var(--terracota-claro);
+  --pen-gap-line: var(--terracota);
+  --pen-gap-ink: var(--terracota-tinta);
+  --pen-rule: var(--linha);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fonte-texto);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; }
+a { color: var(--petroleo); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--ocre-vivo); outline-offset: 2px; border-radius: 4px; }
+main:focus { outline: none; }
+code { font-size: .9em; background: var(--ocre-claro); padding: .05em .35em; border-radius: 4px; }
+h1, h2, h3, h4 { font-family: var(--fonte-titulos); font-weight: 600; line-height: 1.2; letter-spacing: -.01em; font-optical-sizing: auto; }
+
+.saltar {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--tinta); color: var(--papel); padding: .6rem 1rem; border-radius: 8px;
+}
+.saltar:focus { top: 1rem; }

@@ -1,0 +1,91 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/source-sans-3';
+import '../styles/base.css';
+import '../styles/app.css';
+
+interface Props { titulo: string; seccao?: 'inicio' | 'pesquisa' | 'lacunas' | 'risco' | 'conta'; publica?: boolean }
+const { titulo, seccao, publica = false } = Astro.props;
+const menu = [
+  { id: 'inicio', rota: '/', rotulo: 'Protocolos', d: 'M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM9 9h6M9 13h6' },
+  { id: 'pesquisa', rota: '/pesquisa/', rotulo: 'Pesquisar', d: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M15.5 15.5 20 20' },
+  { id: 'lacunas', rota: '/lacunas/', rotulo: 'Lacunas', d: 'M4 6h9M4 12h5M4 18h9M15 12l2 2 4-4' },
+  { id: 'risco', rota: '/risco/', rotulo: 'Risco', d: 'M12 20s-8-4.6-8-10.2A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 8 1.8C20 15.4 12 20 12 20z' },
+  { id: 'conta', rota: '/conta/', rotulo: 'Conta', d: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5z' },
+];
+---
+<!doctype html>
+<html lang="pt-AO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo === 'PEN Angola' ? titulo : `${titulo} · PEN Angola`}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icones/apple-touch.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121719" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-title" content="PEN Angola" />
+    <script is:inline define:vars={{ publica }}>
+      try {
+        const t = localStorage.getItem('tema');
+        if (t) document.documentElement.dataset.theme = t === 'claro' ? 'light' : 'dark';
+        // A cópia offline não passa pelo servidor: sem conta neste aparelho, vai para «Entrar»
+        if (!publica && !localStorage.getItem('pen-perfil')) {
+          document.documentElement.style.visibility = 'hidden';
+          location.replace('/entrar/?voltar=' + encodeURIComponent(location.pathname + location.search + location.hash));
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+    <header class="topo">
+      <div class="topo-dentro">
+        <a class="marca" href="/">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="9" r="4" /><circle cx="23" cy="9" r="4" /><circle cx="9" cy="23" r="4" /><circle cx="23" cy="23" r="4" class="destaque" /></svg>
+          <span>PEN Angola</span>
+        </a>
+        <a class="rede" href="/conta/#uso" hidden></a>
+        {!publica && (
+          <nav class="nav" aria-label="Principal">
+            <ul>
+              {menu.map((m) => (
+                <li><a href={m.rota} aria-current={seccao === m.id ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={m.d} /></svg>{m.rotulo}</a></li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </div>
+    </header>
+    <main id="conteudo" tabindex="-1"><slot /></main>
+
+    <script>
+      import { guardarPerfil, iniciarRegisto, perfil, type Perfil } from '../lib/uso';
+      import { api, ErroApi } from '../lib/api';
+
+      const etiqueta = document.querySelector<HTMLAnchorElement>('.rede')!;
+      let semSessao = false;
+      const mostrar = () => {
+        etiqueta.hidden = navigator.onLine && !semSessao;
+        etiqueta.textContent = navigator.onLine ? 'Entrar de novo' : 'Sem rede';
+        etiqueta.href = navigator.onLine ? '/entrar/' : '/conta/#uso';
+      };
+      const sessaoExpirou = () => { semSessao = true; mostrar(); };
+      addEventListener('online', mostrar);
+      addEventListener('offline', mostrar);
+      addEventListener('pen:fila', (e) => { if ((e as CustomEvent).detail === 'sem-sessao') sessaoExpirou(); });
+      mostrar();
+
+      if (perfil() && !document.querySelector('[data-sem-registo]')) {
+        iniciarRegisto();
+        navigator.serviceWorker?.register('/sw.js').catch(() => {});
+        navigator.storage?.persist?.().catch(() => {}); // pede ao sistema que não apague os dados
+        if (navigator.onLine)
+          api<Perfil>('/eu')
+            .then((p) => (perfil() ? guardarPerfil(p) : undefined)) // pode ter saído da conta entretanto
+            .catch((e) => { if (e instanceof ErroApi && e.estado === 401) sessaoExpirou(); });
+      }
+    </script>
+  </body>
+</html>

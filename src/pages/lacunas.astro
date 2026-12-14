@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Lacuna from '../components/Lacuna.astro';
+import { lacunas } from '../lib/conteudo';
+import { TIPOS_LACUNA } from '../dados/percurso';
+const todas = await lacunas();
+const temas = [...new Map(todas.map((l) => [l.slug, l.protocolo]))];
+const tipos = TIPOS_LACUNA.filter((t) => todas.some((l) => l.tipo === t.id));
+---
+<Base titulo="Lacunas de cuidado" seccao="lacunas">
+  <div class="contentor">
+    <h1>Lacunas de cuidado</h1>
+    <p class="lead">A diferença entre o que o PEN recomenda a uma pessoa e o que está registado como feito.</p>
+    <p class="suave pequeno">Primeira leitura a partir do PEN, por validar pelo grupo técnico.</p>
+    <div class="sugestoes" role="group" aria-label="Protocolo" data-filtro>
+      <button type="button" aria-pressed="true" data-valor="">Todos</button>
+      {temas.map(([slug, nome]) => <button type="button" aria-pressed="false" data-valor={slug}>{nome}</button>)}
+    </div>
+    <div class="campo" style="margin:1rem 0;max-width:24rem">
+      <label for="tipo">Tipo de lacuna</label>
+      <select id="tipo"><option value="">Todos os tipos</option>{tipos.map((t) => <option value={t.id}>{t.rotulo}</option>)}</select>
+    </div>
+    <p class="suave" id="contagem" role="status">{todas.length} lacunas</p>
+    {tipos.map((t) => (
+      <section data-grupo>
+        <h2>{t.rotulo}</h2>
+        <p class="suave" style="margin-top:-.5rem">{t.pergunta}</p>
+        <div class="lacunas">{todas.filter((l) => l.tipo === t.id).map((l) => <Lacuna l={l} mostrarProtocolo />)}</div>
+      </section>
+    ))}
+  </div>
+  <script>
+    const tipo = document.getElementById('tipo') as HTMLSelectElement;
+    const botoes = [...document.querySelectorAll<HTMLButtonElement>('[data-filtro] button')];
+    let protocolo = '';
+    const filtrar = () => {
+      let n = 0;
+      document.querySelectorAll<HTMLElement>('[data-grupo]').forEach((g) => {
+        let visiveis = 0;
+        g.querySelectorAll<HTMLElement>('.lacuna').forEach((l) => {
+          l.hidden = Boolean((protocolo && l.dataset.protocolo !== protocolo) || (tipo.value && l.dataset.tipo !== tipo.value));
+          if (!l.hidden) visiveis++;
+        });
+        g.hidden = !visiveis;
+        n += visiveis;
+      });
+      document.getElementById('contagem')!.textContent = n === 0 ? 'Nenhuma lacuna deste tipo neste protocolo.' : n === 1 ? '1 lacuna' : `${n} lacunas`;
+    };
+    tipo.addEventListener('change', filtrar);
+    botoes.forEach((b) => b.addEventListener('click', () => {
+      protocolo = b.dataset.valor!;
+      botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      filtrar();
+    }));
+    filtrar(); // o navegador pode repor o filtro ao voltar atrás
+  </script>
+</Base>

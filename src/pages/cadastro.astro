@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import CamposPerfil from '../components/CamposPerfil.astro';
+import { AVISO_VERSAO } from '../dados/percurso';
+---
+<Base titulo="Criar conta" publica>
+  <div class="contentor estreito" data-sem-registo>
+    <h1>Criar conta</h1>
+    <p class="lead">Este passo precisa de internet. Depois, os protocolos abrem sem rede.</p>
+    <p>Já tem conta? <a href="/entrar/">Entrar</a></p>
+    <form id="cadastro" data-aviso={AVISO_VERSAO} style="margin-top:1.5rem">
+      <CamposPerfil />
+      <h2>Acesso</h2>
+      <p class="suave" style="margin-top:-.4rem">Indique o telefone, o e-mail ou os dois. Pode entrar com qualquer um.</p>
+      <div class="campo"><label for="telefone">Telefone</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="923 456 789" /><small>Fora de Angola, comece pelo indicativo: +55, +351…</small></div>
+      <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="160" /></div>
+      <div class="dois">
+        <div class="campo"><label for="pin">PIN de 6 algarismos</label><input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{6}" title="6 algarismos" maxlength="6" required /></div>
+        <div class="campo"><label for="pin2">Repetir o PIN</label><input id="pin2" name="pin2" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{6}" title="6 algarismos" maxlength="6" required /></div>
+      </div>
+      <div class="campo"><label for="convite">Código de convite (se recebeu um)</label><input id="convite" name="convite" maxlength="60" autocomplete="off" /></div>
+      <div class="aviso">
+        <h3>O que a aplicação regista</h3>
+        <p>As páginas que abre, o tempo de leitura, o que pesquisa e quando. A coordenação do PEN Angola vê estes dados com o seu nome, para melhorar os protocolos e avaliar o projecto.</p>
+        <p>Não escreva dados de doentes na pesquisa.</p>
+      </div>
+      <label class="opcao" style="margin-bottom:1.2rem"><input type="checkbox" id="aceito" required />Li e aceito este registo de uso.</label>
+      <p class="erro" role="alert" hidden></p>
+      <button class="botao botao-cheio botao-largo" type="submit">Criar conta</button>
+    </form>
+  </div>
+  <script>
+    import { api } from '../lib/api';
+    import { aoEnviar, destino, lerPerfil, ligarClinica } from '../lib/formulario';
+    import { guardarPerfil, type Perfil } from '../lib/uso';
+    const f = document.getElementById('cadastro') as HTMLFormElement;
+    const campo = (c: string) => f.elements.namedItem(c) as HTMLInputElement;
+    campo('convite').value = new URLSearchParams(location.search).get('convite') ?? '';
+    ligarClinica(f);
+    aoEnviar(f, async () => {
+      if (campo('pin').value !== campo('pin2').value) throw new Error('Os dois PIN não são iguais.');
+      const p = await api<Perfil>('/cadastro', 'POST', {
+        ...lerPerfil(f), telefone: campo('telefone').value, email: campo('email').value.trim(),
+        pin: campo('pin').value, convite: campo('convite').value, aviso_versao: f.dataset.aviso,
+      });
+      localStorage.removeItem('pen-saiu');
+      await guardarPerfil(p);
+      location.replace(destino());
+    });
+  </script>
+</Base>

@@ -1,0 +1,6 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "src/**/*"],
+  "exclude": ["dist", "src/sw.ts"],
+  "compilerOptions": { "jsx": "react-jsx", "jsxImportSource": "react", "lib": ["ES2022", "DOM", "DOM.Iterable"] }
+}

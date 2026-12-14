@@ -1,0 +1,166 @@
+titulo: Risco cardiovascular
+sigla: RCV
+ordem: 3
+cor: ocre
+estado: oms
+resumo: Calcular o risco a 10 anos para decidir quem mais beneficia do tratamento.
+paginas: "9–14"
+ferramenta: { rotulo: Calcular o risco, rota: /risco/ }
+sinonimos: [RCV, DCV, enfarte, AVC, trombose, derrame, colesterol, estatina, sinvastatina, atorvastatina, HEARTS, tabela de risco, angina, coração]
+etapas:
+  - id: quem
+    blocos:
+      - titulo: Usar este protocolo em pessoas com
+        pagina: "9"
+        itens:
+          - mais de 40 anos
+          - tabagismo
+          - excesso de peso
+          - hipertensão
+          - diabetes
+          - "doença cardiovascular prematura em parente de primeiro grau"
+          - "diabetes ou doença renal em parente de primeiro grau"
+  - id: avaliar
+    blocos:
+      - titulo: Perguntar
+        pagina: "10"
+        itens:
+          - "Doença cardíaca, AVC, AIT, diabetes ou doença renal já diagnosticados"
+          - "Angina, falta de ar com esforço ou deitado, dormência ou fraqueza nos membros, perda de peso, mais sede, poliúria, inchaço da face ou dos pés, sangue na urina"
+          - Medicamentos que toma
+          - "Tabaco (sim, se consumiu nos últimos 12 meses) e álcool (frequência e quantidade)"
+          - "Ocupação sedentária ou activa; mais de 30 minutos de actividade física em pelo menos 5 dias por semana"
+          - Doença cardíaca prematura ou AVC em parentes de primeiro grau
+      - titulo: Examinar
+        pagina: "10"
+        itens:
+          - Pressão arterial
+          - Edema com sinal de godé
+          - "Choque da ponta (impulso e deslocamento) e auscultação cardíaca (ritmo e sopros)"
+          - "Auscultação pulmonar (crepitações nas duas bases)"
+          - "Abdómen (fígado doloroso)"
+          - "Na diabetes, os pés: sensibilidade, pulsos e úlceras"
+  - id: diagnosticar
+    blocos:
+      - titulo: Dados para calcular o risco
+        pagina: "11"
+        itens: ["Idade, sexo, tabagismo actual, PA sistólica, diabetes e colesterol total."]
+      - titulo: Sem colesterol
+        fonte: HEARTS, gestão baseada no risco
+        pagina: "11, 20–21"
+        itens:
+          - "A OMS tem uma tabela sem laboratório, que usa o IMC. Com risco ≥ 10%, recomenda depois a avaliação com colesterol e teste de diabetes."
+          - "Essa tabela subestima bastante o risco em pessoas com diabetes."
+      - titulo: Tabela certa para Angola
+        fonte: HEARTS, gestão baseada no risco
+        pagina: "36 e 57"
+        tipo: alerta
+        itens: ["Angola pertence à África Subsariana Central. O PEN em português traz, como exemplo, a tabela da África Oriental (p. 12). Não a use."]
+      - titulo: Risco já elevado, sem precisar de tabela
+        pagina: "14"
+        itens:
+          - "Angina, doença coronária, enfarte, AIT, AVC, doença vascular periférica, revascularização coronária ou endarterectomia carotídea"
+          - "Hipertrofia ventricular esquerda no ECG ou retinopatia hipertensiva de grau III ou IV"
+          - "Colesterol total ≥ 8 mmol/L (320 mg/dl), LDL ≥ 6 mmol/L (240 mg/dl) ou relação CT/HDL > 8"
+          - "PA persistentemente acima de 160–170/100–105 mmHg"
+          - "Diabetes tipo 1 ou 2 com nefropatia declarada ou outra doença renal significativa"
+          - Insuficiência renal conhecida
+  - id: tratar
+    blocos:
+      - titulo: Conduta conforme o risco
+        pagina: "13"
+        tipo: tabela
+        colunas: [Risco a 10 anos, Anti-hipertensivo, Estatina]
+        linhas:
+          - ["> 20%", "Considerar se PA persistente ≥ 130/80 mmHg", "Dar"]
+          - ["10–20%", "Considerar se PA persistente ≥ 140/90 mmHg", "—"]
+          - ["< 10%", "Considerar se PA persistente ≥ 140/90 mmHg, conforme a política nacional", "—"]
+      - titulo: Para todos os níveis de risco
+        pagina: "13"
+        itens: ["Aconselhar sobre alimentação (incluindo a redução dos lípidos), actividade física, deixar de fumar e evitar o uso nocivo de álcool."]
+      - titulo: Risco elevado sem tabela
+        pagina: "14"
+        itens: ["Todas estas pessoas precisam de intervenção intensiva no estilo de vida e da terapêutica farmacológica apropriada."]
+  - id: acompanhar
+    blocos:
+      - titulo: Próxima consulta
+        pagina: "14"
+        tipo: tabela
+        colunas: [Risco a 10 anos, Intervalo]
+        linhas:
+          - ["> 20%", "A cada 3 meses"]
+          - ["10–20%", "A cada 3–6 meses"]
+          - ["5–10%", "A cada 3 meses até atingir as metas; depois, a cada 6–9 meses"]
+          - ["< 5%", "Aos 12 meses, se não iniciou tratamento"]
+  - id: referenciar
+    blocos:
+      - titulo: Referenciar ao nível seguinte
+        pagina: "14"
+        itens: ["Risco > 20% sem redução ao fim de 6 meses de seguimento."]
+accoes:
+  - id: rcv-calcular
+    etapa: diagnosticar
+    accao: Calcular e registar o risco cardiovascular a 10 anos
+    elegivel: "Mais de 40 anos, tabagismo, excesso de peso, hipertensão, diabetes, ou parente de primeiro grau com doença cardiovascular prematura, diabetes ou doença renal"
+    prazo: null
+    lacuna: Pessoa elegível sem risco calculado
+    tipo: rastreio
+    base: explicita
+    pagina: "9, 11"
+    registo: Percentagem de risco, tabela usada e data
+    indicador: "HTA O1 da OMS 2023 (≥ 40 anos, últimos 12 meses)"
+    nota: "As tabelas da OMS abrangem dos 40 aos 74 anos."
+  - id: rcv-alto-sem-tabela
+    etapa: diagnosticar
+    accao: Classificar como risco elevado, sem tabela
+    elegivel: Pessoas com evento cardiovascular prévio ou outra das situações da p. 14
+    prazo: null
+    lacuna: Pessoa com enfarte, AVC ou equivalente sem tratamento de risco elevado
+    tipo: tratamento
+    base: interpretada
+    pagina: "14"
+    registo: Motivo da classificação e tratamento
+  - id: rcv-estilo
+    etapa: tratar
+    accao: Aconselhar sobre alimentação, actividade física, tabaco e álcool
+    elegivel: Todas as pessoas avaliadas, qualquer que seja o risco
+    prazo: null
+    lacuna: Risco calculado, sem aconselhamento registado
+    tipo: tratamento
+    base: explicita
+    pagina: "13"
+    registo: Aconselhamento e temas abordados
+  - id: rcv-estatina
+    etapa: tratar
+    accao: Dar uma estatina
+    elegivel: "Pessoas com risco superior a 20%"
+    prazo: null
+    lacuna: "Risco > 20%, sem estatina nem motivo registado"
+    tipo: tratamento
+    base: explicita
+    pagina: "13"
+    registo: Estatina e dose, ou o motivo da não prescrição
+  - id: rcv-seguimento
+    etapa: acompanhar
+    accao: Rever no intervalo próprio do nível de risco
+    elegivel: Todas as pessoas com risco calculado
+    prazo: "3 meses (> 20%), 3–6 meses (10–20%), 3 meses até à meta e depois 6–9 (5–10%), 12 meses (< 5% sem tratamento)"
+    lacuna: Data de retorno ultrapassada, sem consulta
+    tipo: continuidade
+    base: explicita
+    pagina: "14"
+    registo: Data da próxima consulta
+  - id: rcv-referir
+    etapa: referenciar
+    accao: Referenciar se o risco não baixar
+    elegivel: "Risco > 20%, em seguimento há 6 meses"
+    prazo: 6 meses
+    lacuna: Seis meses de seguimento sem redução do risco, e sem referência
+    tipo: referencia
+    base: explicita
+    pagina: "14"
+    registo: Risco inicial, risco aos 6 meses e referência
+porDecidir:
+  - Se o piloto usa a tabela com laboratório, a tabela sem laboratório ou as duas em sequência.
+  - Que estatina e que dose. O PEN não as define nestas páginas.
+  - O que fazer abaixo dos 40 e acima dos 74 anos, que as tabelas não abrangem.

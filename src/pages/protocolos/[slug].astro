@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import Fluxograma from '../../components/Fluxograma';
+import Lacuna from '../../components/Lacuna.astro';
+import { disponivel, infoEstado, lacunas, protocolos, rotuloEtapa, type Protocolo } from '../../lib/conteudo';
+
+export async function getStaticPaths() {
+  return (await protocolos()).map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props as { p: Protocolo };
+const d = p.data;
+const estado = infoEstado(d.estado);
+const pronto = disponivel(p);
+const minhas = (await lacunas()).filter((l) => l.slug === p.id);
+---
+<Base titulo={d.titulo} seccao="inicio">
+  <article class={`cor-${d.cor}`} data-rota={`/protocolos/${p.id}/`} data-titulo={d.sigla ?? d.titulo}>
+    <header class="capa"><div class="contentor">
+      <p class="sobretitulo">PEN da OMS, p. {d.paginas}</p>
+      <h1>{d.titulo}</h1>
+      <p class="lead">{d.resumo}</p>
+      <div class="capa-linha">
+        <span class={`etiqueta estado-${d.estado}`}>{estado.rotulo}</span>
+        {pronto && <button type="button" class="ligacao" id="favorito" aria-pressed="false">Guardar nos favoritos</button>}
+      </div>
+      <p class="pequeno suave" style="margin:.5rem 0 0">{estado.explicacao}</p>
+      {d.ferramenta && <div class="botoes"><a class="botao botao-cheio" href={d.ferramenta.rota}>{d.ferramenta.rotulo}</a></div>}
+    </div></header>
+    {pronto && <nav class="etapas-nav" aria-label="Etapas do protocolo"><div>
+      {d.etapas.map((e) => <a href={`#${e.id}`}>{rotuloEtapa(e.id)}</a>)}
+      <a href="#lacunas">Lacunas ({minhas.length})</a>
+    </div></nav>}
+    {pronto && <div class="contentor">
+      {d.etapas.map((e) => (
+        <section class="etapa" id={e.id}>
+          <h2>{rotuloEtapa(e.id)}</h2>
+          {d.fluxogramas.filter((f) => f.etapa === e.id).map((f) => (
+            <Fluxograma client:load id={f.id} titulo={f.titulo} pagina={f.pagina} inicio={f.inicio} nos={f.nos} />
+          ))}
+          {e.blocos.map((b) => (
+            <div class:list={['bloco', b.tipo === 'alerta' && 'bloco-alerta']}>
+              <div class="bloco-titulo">
+                <h3>{b.titulo}</h3>
+                {b.pagina && <span class="fonte">{b.fonte ?? 'PEN'}, p. {b.pagina}</span>}
+              </div>
+              {b.tipo === 'tabela' && <div class="tabela" tabindex="0" role="region" aria-label={b.titulo}><table>
+                <thead><tr>{b.colunas.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+                <tbody>{b.linhas.map((l) => <tr>{l.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}</tbody>
+              </table></div>}
+              {b.itens.length === 1 && <p style="margin:.3rem 0 0">{b.itens[0]}</p>}
+              {b.itens.length > 1 && <ul>{b.itens.map((i) => <li>{i}</li>)}</ul>}
+            </div>
+          ))}
+        </section>
+      ))}
+      <section class="etapa" id="lacunas">
+        <h2>Lacunas de cuidado</h2>
+        <p class="suave">Situações em que a acção recomendada não aconteceu. O que não está registado conta como não feito.</p>
+        <div class="lacunas">{minhas.map((l) => <Lacuna l={l} />)}</div>
+      </section>
+      {d.porDecidir.length > 0 && <section class="aviso" style="margin-top:2.5rem;max-width:44rem">
+        <h3>Por decidir na adaptação a Angola</h3>
+        <ul style="margin:0;padding-left:1.2rem">{d.porDecidir.map((x) => <li style="margin:.35rem 0">{x}</li>)}</ul>
+      </section>}
+    </div>}
+    {!pronto && <div class="contentor"><p>Este tema faz parte do PEN e ainda não está na aplicação. Consulte o documento da OMS nas páginas indicadas.</p><a class="botao" href="/">Ver os protocolos disponíveis</a></div>}
+  </article>
+  <script>
+    import { alternarFavorito, eFavorito, marcarRecente } from '../../lib/guardados';
+    import { registar } from '../../lib/uso';
+    const artigo = document.querySelector<HTMLElement>('article[data-rota]')!;
+    const g = { rota: artigo.dataset.rota!, titulo: artigo.dataset.titulo! };
+    const botao = document.getElementById('favorito');
+    if (botao) {
+      marcarRecente(g);
+      const pintar = (v: boolean) => { botao.setAttribute('aria-pressed', String(v)); botao.textContent = v ? '★ Nos favoritos' : 'Guardar nos favoritos'; };
+      pintar(eFavorito(g.rota));
+      botao.addEventListener('click', () => { const v = alternarFavorito(g); pintar(v); registar('favorito', { guardado: v }); });
+    }
+    // Ligação directa para uma lacuna: abre-a
+    const abrirAlvo = () => {
+      const alvo = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (alvo instanceof HTMLDetailsElement) { alvo.open = true; alvo.scrollIntoView(); }
+    };
+    addEventListener('hashchange', abrirAlvo);
+    abrirAlvo();
+    // Marca a etapa que está à vista
+    const ligacoes = [...document.querySelectorAll<HTMLAnchorElement>('.etapas-nav a')];
+    const observador = new IntersectionObserver((entradas) => {
+      for (const e of entradas) if (e.isIntersecting) for (const a of ligacoes) {
+        if (a.hash !== `#${e.target.id}`) { a.removeAttribute('aria-current'); continue; }
+        a.setAttribute('aria-current', 'true');
+        const c = a.parentElement!;
+        c.scrollTo({ left: a.offsetLeft - c.clientWidth / 2 + a.clientWidth / 2 });
+      }
+    }, { rootMargin: '-25% 0px -70% 0px' });
+    document.querySelectorAll('.etapa').forEach((s) => observador.observe(s));
+  </script>
+</Base>

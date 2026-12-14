@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Risco from '../components/Risco';
+---
+<Base titulo="Risco cardiovascular" seccao="risco">
+  <div class="contentor estreito">
+    <h1>Risco cardiovascular</h1>
+    <p class="lead">Tabela da OMS para Angola, sem laboratório. Os dados da pessoa não são guardados nem enviados.</p>
+    <div style="margin-top:1.6rem"><Risco client:load /></div>
+    <p><a href="/protocolos/risco-cardiovascular/">Abrir o protocolo de risco cardiovascular</a></p>
+  </div>
+</Base>

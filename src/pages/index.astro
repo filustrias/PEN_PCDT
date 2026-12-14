@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { disponivel, infoEstado, protocolos } from '../lib/conteudo';
+const todos = await protocolos();
+---
+<Base titulo="PEN Angola" seccao="inicio">
+  <div class="contentor">
+    <h1 id="saudacao">Protocolos clínicos</h1>
+    <form class="pesquisa" action="/pesquisa/" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 20 20" /></svg>
+      <input type="search" name="q" enterkeyhint="search" autocomplete="off" aria-label="Pesquisar nos protocolos" placeholder="Sintoma, medicamento, exame…" maxlength="80" />
+    </form>
+    <div class="sugestoes" id="guardados" hidden></div>
+    <h2>Disponíveis</h2>
+    <div class="temas">
+      {todos.filter(disponivel).map((p) => (
+        <a class={`tema-cartao cor-${p.data.cor}`} href={`/protocolos/${p.id}/`}>
+          <strong>{p.data.titulo}</strong>
+          <p>{p.data.resumo}</p>
+          <span class={`etiqueta estado-${p.data.estado}`}>{infoEstado(p.data.estado).rotulo}</span>
+        </a>
+      ))}
+    </div>
+    <h2>Em preparação</h2>
+    <ul class="lista-simples">
+      {todos.filter((p) => !disponivel(p)).map((p) => <li><a href={`/protocolos/${p.id}/`}><strong>{p.data.titulo}</strong><br /><span class="suave pequeno">{p.data.resumo}</span></a></li>)}
+    </ul>
+    <p class="suave pequeno" style="margin-top:2rem">Apoia, mas não substitui, o juízo clínico. <a href="/sobre/">Fontes e licença</a></p>
+  </div>
+  <script>
+    import { favoritos, recentes } from '../lib/guardados';
+    import { perfil } from '../lib/uso';
+    const nome = perfil()?.nome.split(' ')[0];
+    if (nome) document.getElementById('saudacao')!.textContent = `Olá, ${nome}`;
+    const caixa = document.getElementById('guardados')!;
+    const fav = favoritos();
+    const lista = [...fav.map((g) => ({ ...g, titulo: `★ ${g.titulo}` })), ...recentes().filter((r) => !fav.some((f) => f.rota === r.rota))];
+    for (const g of lista) {
+      const a = document.createElement('a');
+      a.href = g.rota;
+      a.textContent = g.titulo;
+      caixa.append(a);
+    }
+    caixa.hidden = !lista.length;
+  </script>
+</Base>
